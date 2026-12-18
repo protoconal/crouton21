@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.svelte-kit/
+
+# Maintainer-only ARG documentation
+secrets/
+
+# Local environment and logs
+.env
+.env.*
+*.local
+*.log

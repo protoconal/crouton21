@@ -1,0 +1,13 @@
+services:
+  web:
+    image: docker.io/library/node:22-bookworm-slim
+    working_dir: /workspace
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ..:/workspace
+      - node_modules:/workspace/node_modules
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+
+volumes:
+  node_modules:
