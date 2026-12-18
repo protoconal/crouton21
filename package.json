@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm --prefix croutoncoin run build && vite build && cp -R favi crouton.ico crouton.png crouton.webp dist/ && mkdir -p dist/thecrustremembers && cp dist/index.html dist/thecrustremembers/index.html && cp -R croutoncoin/dist dist/croutoncoin",
+    "build": "node build.js",
     "prepack": "npm run build",
     "preview": "vite preview"
   },

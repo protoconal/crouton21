@@ -1,21 +1,5 @@
 import { Contract, JsonRpcProvider, formatUnits, isAddress } from 'ethers';
-import mainnet from '../deployments/mainnet-faucet.json' with { type: 'json' };
-import sepolia from '../deployments/sepolia-faucet.json' with { type: 'json' };
-
-const networks = new Map([
-  ['1', {
-    ...mainnet,
-    name: 'Ethereum mainnet',
-    rpc: 'https://ethereum-rpc.publicnode.com',
-    explorer: 'https://etherscan.io',
-  }],
-  ['11155111', {
-    ...sepolia,
-    name: 'Sepolia testnet',
-    rpc: 'https://ethereum-sepolia-rpc.publicnode.com',
-    explorer: 'https://sepolia.etherscan.io',
-  }],
-]);
+import { getNetwork, networks } from './networks.js';
 const tokenAbi = [
   'function totalSupply() view returns (uint256)',
   'function balanceOf(address account) view returns (uint256)',
@@ -31,13 +15,22 @@ const walletBalance = document.querySelector('#wallet-balance');
 const explorerToken = document.querySelector('#explorer-token');
 let loadVersion = 0;
 
+for (const network of networks) {
+  const option = document.createElement('option');
+  option.value = String(network.chainId);
+  option.textContent = network.chainId === 11155111
+    ? 'Sepolia testnet'
+    : network.name;
+  networkSelect.append(option);
+}
+
 function formatTokenAmount(amount) {
   return `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(Number(formatUnits(amount, 18)))} CROUTON`;
 }
 
 async function loadNetworkData() {
   const version = ++loadVersion;
-  const network = networks.get(networkSelect.value);
+  const network = getNetwork(networkSelect.value);
   if (!network) {
     status.textContent = 'Selected network is not supported.';
     return;
@@ -93,7 +86,7 @@ async function checkWalletBalance(network, token, version = loadVersion) {
 networkSelect.addEventListener('change', loadNetworkData);
 balanceForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const network = networks.get(networkSelect.value);
+  const network = getNetwork(networkSelect.value);
   if (!network) {
     balanceStatus.textContent = 'Selected network is not supported.';
     return;

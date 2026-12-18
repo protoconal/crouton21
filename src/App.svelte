@@ -1,6 +1,14 @@
 <script>
   import { onMount, tick } from 'svelte';
   import { relayFiles } from './relay-files.js';
+  import {
+    countCommands,
+    createRelaySessions,
+    formatVisibleCommand,
+    getAccountRole,
+    parseTerminalCommand,
+    sessionLabel,
+  } from './terminal-utils.js';
 
   let flickering = false;
 
@@ -190,26 +198,13 @@
   ];
   let history = [...initialHistory];
   let fragments = 0;
-  let relaySessions = {
-    0: { history: [...initialHistory], scans: 0, opened: true, connections: 1, commandOutputs: {} },
-    ...Object.fromEntries(relays.map(({ id }) => [
-      id,
-      {
-        history: [],
-        scans: 0,
-        opened: false,
-        connections: 0,
-        commandOutputs: relayCommandOutputs[id] ?? {},
-        files: id in relayMessages
-          ? { 'transmission.log': relayMessages[id].join('\n'), ...relayFiles[id] }
-          : {},
-      },
-    ])),
-  };
-
-  function sessionLabel(id) {
-    return id === 0 ? 'PROXY' : `RELAY ${String(id).padStart(2, '0')}`;
-  }
+  let relaySessions = createRelaySessions({
+    relays,
+    initialHistory,
+    relayMessages,
+    relayCommandOutputs,
+    relayFiles,
+  });
 
   function connectToRelay(id) {
     const relay = relays[id - 1];
@@ -315,16 +310,11 @@
 
   async function submit(event) {
     event.preventDefault();
-    const rawInput = command.trim();
-    const input = rawInput.toLowerCase();
+    const parsed = parseTerminalCommand(command);
+    const { rawParts, input, verb, args } = parsed;
     if (!input) return;
 
-    const rawParts = rawInput.split(/\s+/);
-    const [verb, ...args] = input.split(/\s+/);
-    const credentialCommands = ['login', 'su', 'useradd', 'adduser'];
-    const visibleCommand = credentialCommands.includes(verb)
-      ? `> ${verb} ${args[0] ?? ''} [credentials hidden]`
-      : `> ${input}`;
+    const visibleCommand = formatVisibleCommand(parsed);
     history = [...history, { type: 'command', text: visibleCommand }];
 
     if (input === 'terms') {
@@ -392,20 +382,20 @@
         login(args[0], rawParts[2]);
       }
     } else if (input === 'whoami') {
-      const role = storyAccounts[activeUser]?.role ?? customUsers[activeUser]?.role ?? 'public';
+      const role = getAccountRole(activeUser, storyAccounts, customUsers);
       history = [...history, { type: 'response', text: `USER: ${activeUser} · ROLE: ${role.toUpperCase()}` }];
     } else if (input === 'users') {
       const names = [...unlockedUsers, ...Object.keys(customUsers)];
       history = [...history, { type: 'response', text: `KNOWN ACCOUNTS: ${names.join(', ')}` }];
     } else if (input === 'session') {
       const session = relaySessions[activeRelay];
-      const commandCount = history.filter((line) => line.type === 'command').length;
+      const commandCount = countCommands(history);
       history = [...history, { type: 'response', text: `${sessionLabel(activeRelay)} SESSION: ${commandCount} COMMANDS · ${session.scans}/3 SCANS · ${session.connections} CONNECTION(S)` }];
     } else if (input === 'sessions') {
       const sessionLines = relays.map(({ id, accessible }) => {
         const session = relaySessions[id];
         const sessionHistory = id === activeRelay ? history : session.history;
-        const commandCount = sessionHistory.filter((line) => line.type === 'command').length;
+        const commandCount = countCommands(sessionHistory);
         const state = !accessible ? 'DEAD END' : session.opened ? 'SAVED' : 'NEW';
         return `${String(id).padStart(2, '0')} ${state} · ${commandCount} COMMANDS`;
       });
