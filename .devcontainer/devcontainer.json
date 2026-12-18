@@ -1,6 +1,9 @@
 {
   "name": "Crouton development container",
-  "image": "docker.io/library/node:22-bookworm-slim",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
   "remoteUser": "node",
   "updateRemoteUserUID": true,
   "postCreateCommand": "npm ci",

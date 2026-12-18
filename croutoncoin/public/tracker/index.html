@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read live Crouton Coin token supply and balances from Ethereum.">
+  <title>CR-21 // CROUTON Tracker</title>
+  <link rel="stylesheet" href="/croutoncoin/style.css">
+  <script type="module" src="/croutoncoin/tracker.js"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">CR-21 // CHAIN OBSERVER</p>
+    <h1>CROUTON tracker</h1>
+    <p>Read-only on-chain data. No wallet connection required. Balances are fetched directly from the selected network.</p>
+    <label for="network">Network</label>
+    <select id="network">
+      <option value="1">Ethereum mainnet</option>
+      <option value="11155111">Sepolia testnet</option>
+    </select>
+    <p id="status" role="status" aria-live="polite">Loading on-chain data…</p>
+    <section class="tracker-stats" aria-label="Token statistics">
+      <div><span>Total supply</span><strong id="total-supply">—</strong></div>
+      <div><span>Faucet reserves</span><strong id="faucet-balance">—</strong></div>
+    </section>
+    <form id="balance-form">
+      <label for="wallet-address">Check a wallet balance</label>
+      <input id="wallet-address" name="address" autocomplete="off" spellcheck="false" placeholder="0x…" aria-describedby="balance-status">
+      <button type="submit">Check balance</button>
+    </form>
+    <p id="balance-status" role="status" aria-live="polite"></p>
+    <p id="wallet-balance" class="wallet-balance" hidden></p>
+    <p class="explorer-link"><a id="explorer-token" target="_blank" rel="noopener noreferrer">View token transfers on the block explorer</a></p>
+    <p class="caution">The tracker is informational only. CROUTON has no promised value; this page does not display a market price.</p>
+    <nav class="page-nav" aria-label="Crouton Coin pages">
+      <a href="/croutoncoin/">Crouton Coin home</a>
+      <a href="/croutoncoin/faucet/">Open the faucet</a>
+    </nav>
+  </main>
+</body>
+</html>

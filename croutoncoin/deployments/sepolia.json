@@ -1,0 +1,8 @@
+{
+  "chainId": 11155111,
+  "contract": "0xc67104525584A3f9a3fcc5f38D4D04e08b083933",
+  "transaction": "0x7f2edc327e934c3b81dfb77a9eb2853193f88a9d5090d8c1e0c2736be010e850",
+  "block": 12359512,
+  "compiler": "0.8.39+commit.ce47f2c8",
+  "optimizer": false
+}

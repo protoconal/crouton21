@@ -1,0 +1,33 @@
+:root { color-scheme: dark; font-family: ui-monospace, monospace; background: #080f0b; color: #b7e9be; }
+body { margin: 0; padding: 2rem 1rem; }
+main { max-width: 40rem; margin: 5vh auto; padding: 2rem; border: 1px solid #477c50; background: #0c1910; }
+.eyebrow { color: #7bac83; font-size: .8rem; letter-spacing: .12em; }
+h1 { color: #e0ffe4; font-size: clamp(1.7rem, 5vw, 2.6rem); }
+p { line-height: 1.6; }
+form { display: grid; gap: .6rem; margin: 2rem 0; }
+label { margin-top: .5rem; }
+input, select, button { font: inherit; padding: .8rem; border: 1px solid #477c50; background: #08110a; color: #e0ffe4; }
+button { cursor: pointer; margin-top: .8rem; background: #214b29; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+a { color: #b7e9be; }
+#result, #tip-status { overflow-wrap: anywhere; min-height: 1.6em; }
+.tips { border-top: 1px solid #477c50; margin-top: 2rem; padding-top: 1rem; }
+#tip-address, #tip-token { overflow-wrap: anywhere; }
+.landing { max-width: 48rem; }
+.lead { color: #e0ffe4; font-size: 1.15rem; }
+.card-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.card-link { display: grid; gap: .75rem; min-height: 10rem; padding: 1.25rem; border: 1px solid #477c50; background: #08110a; text-decoration: none; }
+.card-link:hover, .card-link:focus-visible { background: #14281a; }
+.card-link strong { color: #e0ffe4; font-size: 1.2rem; }
+.card-index { color: #7bac83; font-size: .75rem; letter-spacing: .1em; }
+.token-details { border-top: 1px solid #477c50; margin-top: 2rem; padding-top: 1rem; }
+.token-details p { margin: .4rem 0; }
+.caution { color: #d3b88b; }
+.page-nav { display: flex; flex-wrap: wrap; gap: 1rem; border-top: 1px solid #477c50; margin-top: 2rem; padding-top: 1rem; }
+.tracker-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.tracker-stats div { display: grid; gap: .5rem; padding: 1rem; border: 1px solid #477c50; background: #08110a; }
+.tracker-stats span { color: #7bac83; font-size: .85rem; }
+.tracker-stats strong { color: #e0ffe4; overflow-wrap: anywhere; }
+#balance-form { border-top: 1px solid #477c50; padding-top: 1.5rem; }
+.wallet-balance { padding: .8rem; border: 1px solid #477c50; overflow-wrap: anywhere; }
+.explorer-link { margin-top: 1.5rem; }

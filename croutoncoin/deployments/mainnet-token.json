@@ -1,0 +1,10 @@
+{
+  "chainId": 1,
+  "contract": "0x6445E432a1d27f66d72513A4c2e4fFdb5ceCA46c",
+  "transaction": "0x1ecae76c6d705cf960ac27c65cc986f81d6553c08515aa00b9185776e589dfca",
+  "block": 26654196,
+  "recipient": "0xd7F335e923A8150675dBd15dcB896890e2dC0DD5",
+  "compiler": "0.8.39+commit.ce47f2c8",
+  "optimizer": { "enabled": true, "runs": 200 },
+  "evmVersion": "shanghai"
+}

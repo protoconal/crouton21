@@ -1,44 +1,21 @@
-<html>
-<head>
-    <title> Crouton </title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crouton 21 / Signal 1</title>
     <meta name="description" content="... crumbs... croutons">
     <meta name="keywords" content="crouton, salad, cooking, projects">
     <meta name="author" content="Crouton">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
-    
-    <link rel="icon" type="image/x-icon" href="/favi/crouton.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favi/favi16x16.PNG">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favi/favi32x32.PNG">
-    <link rel="icon" type="image/png" sizes="144x144" href="/favi/favi144x144.PNG">
-    <link rel="icon" type="image/png" sizes="512x512" href="/favi/favi512x512.PNG">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favi/favi180x180.PNG">
-</head>
-<body bgcolor="white" text="black">
-    <div class="crouton"></div>
-    
-    <div>
-        <a href="mailto:crouton@crouton21.net" style="color: #ffffff; font-family: Calibri, system-ui, sans-serif; font-size: 12pt;">crouton@crouton21.net</p>
-    </div>
-    
-    <style>
-    .crouton {
-      width: 630px;
-      height: 30px;
-      background-image: url("crouton.png");
-      background-repeat: repeat;
-      background-size: 30px 30px;
-    }
-        
-    @supports (background-image: url('crouton.webp')) {
-      .crouton {
-        background-image: url('crouton.webp');
-      }
-    }
-    </style>
-
-    <div style="position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; padding: 12px 0">
-    <a href="mailto:webmaster@crouton21.net" style="color: #f5f5f5; font-family: Calibri, system-ui, sans-serif; font-size: 12pt; text-decoration: none;">webmaster@crouton21.net</a>
-</div>
-</body>
+    <link rel="icon" type="image/x-icon" href="./favi/crouton.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favi/favi32x32.PNG">
+    <link rel="icon" type="image/png" sizes="144x144" href="./favi/favi144x144.PNG">
+    <link rel="icon" type="image/png" sizes="512x512" href="./favi/favi512x512.PNG">
+    <link rel="apple-touch-icon" sizes="180x180" href="./favi/favi180x180.PNG">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
 </html>

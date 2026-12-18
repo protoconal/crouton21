@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CR-21 // Crouton Coin Faucet</title>
+  <link rel="stylesheet" href="/croutoncoin/style.css">
+  <script type="module" src="/croutoncoin/main.js"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">CR-21 // RELAY 21</p>
+    <h1>The crumbs remember.</h1>
+    <p>The last packet made it through. Connect a wallet and enter the signal phrase to receive 3–5 CROUTON.</p>
+    <p>Supports Ethereum mainnet and Sepolia testnet. Select the network in your wallet before connecting. Mainnet claims cost real ETH. One claim per wallet every 15 minutes; the phrase is public on-chain and tokens have no promised value.</p>
+    <button id="connect" type="button">Connect wallet</button>
+    <p id="wallet">No wallet connected.</p>
+    <form id="claim">
+      <label for="code">Signal phrase</label>
+      <input id="code" name="code" required autocomplete="off">
+      <button type="submit" disabled>Transmit claim</button>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
+    <section class="tips" aria-labelledby="tips-heading">
+      <h2 id="tips-heading">Send a tip</h2>
+      <p>Optional: send Sepolia test ETH or test CROUTON to the tip wallet, not the faucet contract. Do not send mainnet assets.</p>
+      <p><strong>Tip wallet:</strong> <code id="tip-address">Tip wallet not configured.</code></p>
+      <button id="tip-copy" type="button" disabled>Copy tip address</button>
+      <p id="tip-status" role="status" aria-live="polite"></p>
+      <p>Sepolia CROUTON token: <a id="tip-token">Unavailable</a></p>
+    </section>
+    <nav class="page-nav" aria-label="Crouton Coin pages">
+      <a href="/croutoncoin/">Crouton Coin home</a>
+      <a href="/croutoncoin/tracker/">Token tracker</a>
+    </nav>
+  </main>
+</body>
+</html>

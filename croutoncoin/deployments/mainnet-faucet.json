@@ -1,0 +1,15 @@
+{
+  "chainId": 1,
+  "contract": "0x2DF2A2485e86c04220D02601ddc42F08a8eA2734",
+  "token": "0x6445E432a1d27f66d72513A4c2e4fFdb5ceCA46c",
+  "transaction": "0x3099b28a6f857a4d483c3c1a6ad344ab791590705368ef35b764ed9ccc63b61b",
+  "block": 26654210,
+  "funding": {
+    "transaction": "0x4e813b8f9c9ea60721bd061915de64f216dbecf7af0bf367103403f099663b54",
+    "block": 26654214,
+    "amount": "10000000"
+  },
+  "compiler": "0.8.39+commit.ce47f2c8",
+  "optimizer": { "enabled": true, "runs": 200 },
+  "evmVersion": "shanghai"
+}
