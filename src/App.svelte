@@ -2,11 +2,14 @@
   import { onMount, tick } from 'svelte';
   import { relayFiles } from './relay-files.js';
   import {
+    completeTerminalCommand,
     countCommands,
     createRelaySessions,
     formatVisibleCommand,
     getAccountRole,
+    navigateCommandHistory,
     parseTerminalCommand,
+    recordCommandHistory,
     sessionLabel,
   } from './terminal-utils.js';
 
@@ -55,6 +58,11 @@
       'MORROW: "I am here."',
       '...A SECOND CRUNCH, DEEP IN THE HULL.',
     ],
+    3: [
+      'FAUCET ACCESS REQUIRES A SIGNAL PHRASE.',
+      'FIND THE UNEXPECTED BUFFER,',
+      'INCLUDING THE SPACE.',
+    ],
     4: [
       'MAINTENANCE SWEEP 1: radiation and tomato-like particulate odor. NO SOURCE.',
       'SWEEP 2: identical return.',
@@ -96,7 +104,6 @@
       'TERMINAL: "Then stay with me until the lights go out."',
       'LAST PUBLIC LOG: CREW LINK OFFLINE.',
       'UNEXPECTED BUFFER: "still here"',
-      'FAUCET NODE DETECTED // THE LAST BUFFER IS THE SIGNAL PHRASE.',
       'YEARS LATER // SALVAGE CREW // FIRST SCAN: 1/3.',
       'Two cursors blink side by side. A crunch beyond the hull.',
     ],
@@ -175,6 +182,7 @@
   };
 
   let command = '';
+  let commandHistory = { entries: [], index: 0, draft: '' };
   let theme = 'green';
   let activeUser = 'public';
   let unlockedUsers = ['public'];
@@ -308,12 +316,47 @@
     }
   }
 
+  async function commandKeydown(event) {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      if (!commandHistory.entries.length) return;
+      event.preventDefault();
+      const result = navigateCommandHistory(commandHistory, command, event.key === 'ArrowUp' ? -1 : 1);
+      commandHistory = result.state;
+      command = result.command;
+    } else if (event.key === 'Tab' && commandInput.selectionStart === commandInput.selectionEnd) {
+      const commands = ['terms', 'accept', 'help', 'theme', 'clear'];
+      if (termsAccepted) {
+        commands.push('status', 'oxygen', 'relays', 'connect', 'scan', 'crumbs', 'log', 'readout',
+          'users', 'useradd', 'adduser', 'login', 'su', 'whoami', 'logout', 'session', 'sessions',
+          'ls', 'dir', 'cat', 'nano', ...Object.keys(accountTools[storyAccounts[activeUser]?.role] ?? {}));
+      }
+      const completion = completeTerminalCommand(command, commandInput.selectionStart, {
+        commands,
+        files: activeRelay ? Object.keys(relaySessions[activeRelay].files) : [],
+        users: [...unlockedUsers, ...Object.keys(customUsers)],
+      });
+      if (!completion || (completion.value === command && completion.matches.length === 1)) return;
+      event.preventDefault();
+      if (completion.value === command && completion.matches.length > 1) {
+        history = [...history, { type: 'response', text: completion.matches.join('  ') }];
+        await tick();
+        terminalLog.scrollTop = terminalLog.scrollHeight;
+      } else {
+        command = completion.value;
+        await tick();
+        commandInput.setSelectionRange(completion.cursor, completion.cursor);
+      }
+    }
+  }
+
   async function submit(event) {
     event.preventDefault();
     const parsed = parseTerminalCommand(command);
     const { rawParts, input, verb, args } = parsed;
     if (!input) return;
 
+    commandHistory = recordCommandHistory(commandHistory, parsed);
     const visibleCommand = formatVisibleCommand(parsed);
     history = [...history, { type: 'command', text: visibleCommand }];
 
@@ -428,7 +471,7 @@
     } else if (input === 'relays') {
       history = [...history,
         { type: 'response', text: 'RELAY NETWORK: 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21' },
-        { type: 'response', text: 'SIGNAL CARRIERS: 01 04 07 11 16 21 · OTHER CHANNELS RETURN NO CARRIER' },
+        { type: 'response', text: `SIGNAL CARRIERS: ${relays.filter((relay) => relay.accessible).map((relay) => String(relay.id).padStart(2, '0')).join(' ')} · OTHER CHANNELS RETURN NO CARRIER` },
       ];
     } else if (/^connect\s+\d{1,2}$/.test(input)) {
       connectToRelay(Number(input.split(/\s+/)[1]));
@@ -552,7 +595,7 @@
             <p class={line.type}><span class="line-prefix">{line.type === 'command' || line.type === 'file' ? '' : '› '}</span>{line.text}</p>
           {/if}
         {/each}
-        {#if activeRelay === 21}
+        {#if activeRelay === 3}
           <p class="prompt">› <a href="/croutoncoin/faucet/">OPEN CROUTON COIN FAUCET</a></p>
         {/if}
       </div>
@@ -562,6 +605,7 @@
           id="command"
           bind:this={commandInput}
           bind:value={command}
+          onkeydown={commandKeydown}
           autocomplete="off"
           spellcheck="false"
           aria-label="Terminal command"
